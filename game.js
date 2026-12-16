@@ -54,10 +54,10 @@
     boar:   { name: 'Thorn Boar',     hp: 40, color: '#b5651d', moves: [['atk',10],['buff',2],['atk',12]] },
     lancer: { name: 'Iron Lancer',    hp: 36, color: '#9aa5b1', moves: [['atk',11],['guard',10],['atk',9]] },
     shield: { name: 'Shieldbearer',   hp: 46, color: '#7db8ff', moves: [['atk',8],['guard',15],['atk',10]] },
-    falcon: { name: 'Falconer',       hp: 31, color: '#e08fd0', moves: [['atk',9],['debuff',2],['atk',6,2]] },
+    falcon: { name: 'Falconer',       hp: 31, color: '#c96f2e', moves: [['atk',9],['debuff',2],['atk',6,2]] },
     monk:   { name: 'Whirl Monk',     hp: 42, color: '#ffd166', moves: [['atk',6,2],['heal',10],['atk',11]] },
     elephant:{ name: 'War Elephant',  hp: 74, color: '#8d99c9', moves: [['atk',13],['buff',2],['atk',16],['guard',12]] },
-    warden: { name: 'The Dusk Warden', hp: 118, color: '#b388ff', boss: true,
+    warden: { name: 'The Dusk Warden', hp: 118, color: '#8c3b2e', boss: true,
               moves: [['atk',12],['debuff',2],['atk',18],['guard',16],['atk',8,2]] }
   };
   var STAGES = [
@@ -77,23 +77,23 @@
   function fig(kind, color) {
     var c = color, d = 'rgba(0,0,0,.28)';
     var body = {
-      viper: '<path d="M18 84 q30-26 52-6 q20 18 44 2" fill="none" stroke="' + c + '" stroke-width="13" stroke-linecap="round"/><circle cx="118" cy="72" r="13" fill="' + c + '"/><path d="M128 66 l16-6-6 10z" fill="#ff6b5e"/><circle cx="122" cy="68" r="3" fill="#141a3d"/><path d="M40 74 l6-12 6 12M70 66 l6-12 6 12" fill="' + d + '"/>',
-      jackal: '<ellipse cx="72" cy="66" rx="40" ry="20" fill="' + c + '"/><circle cx="110" cy="50" r="16" fill="' + c + '"/><path d="M100 38 l-4-18 14 10M116 36 l4-18 10 14" fill="' + c + '"/><path d="M122 54 l18 4-16 8z" fill="' + c + '"/><rect x="44" y="78" width="9" height="26" rx="4" fill="' + c + '"/><rect x="92" y="78" width="9" height="26" rx="4" fill="' + c + '"/><path d="M34 58 q-20 4-18 26 q14-10 24-8z" fill="' + c + '"/><circle cx="114" cy="47" r="3" fill="#141a3d"/>',
-      archer: '<circle cx="70" cy="30" r="13" fill="#ffd9a0"/><path d="M56 26 q14-18 28 0l-4-14H60z" fill="' + c + '"/><path d="M58 44 h24 l6 44 H52z" fill="' + c + '"/><rect x="56" y="86" width="10" height="24" rx="4" fill="#3a3f5e"/><rect x="76" y="86" width="10" height="24" rx="4" fill="#3a3f5e"/><path d="M96 22 q26 34 0 68" fill="none" stroke="#8a5a2b" stroke-width="6"/><path d="M96 22 v68M70 56 h44" stroke="#fff" stroke-width="2.5"/><path d="M114 50 l12 6-12 6z" fill="#dfe6ff"/>',
-      boar: '<ellipse cx="74" cy="68" rx="46" ry="27" fill="' + c + '"/><circle cx="116" cy="62" r="19" fill="' + c + '"/><ellipse cx="132" cy="68" rx="9" ry="8" fill="#e8a0a0"/><path d="M124 52 q10-12 4-20M112 48 q2-16-6-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M44 46 l8-16 8 14M70 42 l8-16 8 14" fill="' + d + '"/><rect x="42" y="86" width="10" height="22" rx="4" fill="' + c + '"/><rect x="96" y="86" width="10" height="22" rx="4" fill="' + c + '"/><circle cx="118" cy="56" r="3.2" fill="#141a3d"/>',
-      lancer: '<circle cx="66" cy="28" r="13" fill="#ffd9a0"/><path d="M52 26 a14 14 0 0 1 28 0z" fill="' + c + '"/><path d="M66 12 v-8" stroke="#ff6b5e" stroke-width="5" stroke-linecap="round"/><path d="M54 42 h24 l5 46 H49z" fill="' + c + '"/><rect x="52" y="86" width="10" height="24" rx="4" fill="#3a3f5e"/><rect x="72" y="86" width="10" height="24" rx="4" fill="#3a3f5e"/><path d="M40 108 L128 18" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M128 18 l14-12-2 18z" fill="#dfe6ff"/><path d="M92 52 h26 v34 q-13 12-26 0z" fill="#5b6b8c"/>',
-      shield: '<circle cx="62" cy="28" r="13" fill="#ffd9a0"/><path d="M48 26 a14 14 0 0 1 28 0z" fill="' + c + '"/><path d="M50 42 h24 l5 46 H45z" fill="#5b6b8c"/><rect x="48" y="86" width="10" height="24" rx="4" fill="#3a3f5e"/><rect x="68" y="86" width="10" height="24" rx="4" fill="#3a3f5e"/><path d="M84 34 h44 v48 q-22 26-44 0z" fill="' + c + '"/><path d="M106 44 v52M92 60 h28" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
-      falcon: '<circle cx="62" cy="34" r="13" fill="#ffd9a0"/><path d="M48 30 q14-16 28 0l-4-14H52z" fill="' + c + '"/><path d="M50 48 h24 l6 40 H44z" fill="' + c + '"/><rect x="50" y="86" width="10" height="24" rx="4" fill="#3a3f5e"/><rect x="70" y="86" width="10" height="24" rx="4" fill="#3a3f5e"/><path d="M84 52 q34-30 52-8 q-26 2-34 16 q-10-2-18-8z" fill="#8a5a2b"/><circle cx="126" cy="40" r="9" fill="#a9743f"/><path d="M134 38 l12 4-11 6z" fill="#ffd166"/><circle cx="128" cy="38" r="2.4" fill="#141a3d"/>',
+      viper: '<path d="M18 84 q30-26 52-6 q20 18 44 2" fill="none" stroke="' + c + '" stroke-width="13" stroke-linecap="round"/><circle cx="118" cy="72" r="13" fill="' + c + '"/><path d="M128 66 l16-6-6 10z" fill="#ff6b5e"/><circle cx="122" cy="68" r="3" fill="#3d2a12"/><path d="M40 74 l6-12 6 12M70 66 l6-12 6 12" fill="' + d + '"/>',
+      jackal: '<ellipse cx="72" cy="66" rx="40" ry="20" fill="' + c + '"/><circle cx="110" cy="50" r="16" fill="' + c + '"/><path d="M100 38 l-4-18 14 10M116 36 l4-18 10 14" fill="' + c + '"/><path d="M122 54 l18 4-16 8z" fill="' + c + '"/><rect x="44" y="78" width="9" height="26" rx="4" fill="' + c + '"/><rect x="92" y="78" width="9" height="26" rx="4" fill="' + c + '"/><path d="M34 58 q-20 4-18 26 q14-10 24-8z" fill="' + c + '"/><circle cx="114" cy="47" r="3" fill="#3d2a12"/>',
+      archer: '<circle cx="70" cy="30" r="13" fill="#ffd9a0"/><path d="M56 26 q14-18 28 0l-4-14H60z" fill="' + c + '"/><path d="M58 44 h24 l6 44 H52z" fill="' + c + '"/><rect x="56" y="86" width="10" height="24" rx="4" fill="#5d4630"/><rect x="76" y="86" width="10" height="24" rx="4" fill="#5d4630"/><path d="M96 22 q26 34 0 68" fill="none" stroke="#8a5a2b" stroke-width="6"/><path d="M96 22 v68M70 56 h44" stroke="#fff" stroke-width="2.5"/><path d="M114 50 l12 6-12 6z" fill="#dfe6ff"/>',
+      boar: '<ellipse cx="74" cy="68" rx="46" ry="27" fill="' + c + '"/><circle cx="116" cy="62" r="19" fill="' + c + '"/><ellipse cx="132" cy="68" rx="9" ry="8" fill="#e8a0a0"/><path d="M124 52 q10-12 4-20M112 48 q2-16-6-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M44 46 l8-16 8 14M70 42 l8-16 8 14" fill="' + d + '"/><rect x="42" y="86" width="10" height="22" rx="4" fill="' + c + '"/><rect x="96" y="86" width="10" height="22" rx="4" fill="' + c + '"/><circle cx="118" cy="56" r="3.2" fill="#3d2a12"/>',
+      lancer: '<circle cx="66" cy="28" r="13" fill="#ffd9a0"/><path d="M52 26 a14 14 0 0 1 28 0z" fill="' + c + '"/><path d="M66 12 v-8" stroke="#ff6b5e" stroke-width="5" stroke-linecap="round"/><path d="M54 42 h24 l5 46 H49z" fill="' + c + '"/><rect x="52" y="86" width="10" height="24" rx="4" fill="#5d4630"/><rect x="72" y="86" width="10" height="24" rx="4" fill="#5d4630"/><path d="M40 108 L128 18" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M128 18 l14-12-2 18z" fill="#dfe6ff"/><path d="M92 52 h26 v34 q-13 12-26 0z" fill="#7d6a4a"/>',
+      shield: '<circle cx="62" cy="28" r="13" fill="#ffd9a0"/><path d="M48 26 a14 14 0 0 1 28 0z" fill="' + c + '"/><path d="M50 42 h24 l5 46 H45z" fill="#7d6a4a"/><rect x="48" y="86" width="10" height="24" rx="4" fill="#5d4630"/><rect x="68" y="86" width="10" height="24" rx="4" fill="#5d4630"/><path d="M84 34 h44 v48 q-22 26-44 0z" fill="' + c + '"/><path d="M106 44 v52M92 60 h28" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
+      falcon: '<circle cx="62" cy="34" r="13" fill="#ffd9a0"/><path d="M48 30 q14-16 28 0l-4-14H52z" fill="' + c + '"/><path d="M50 48 h24 l6 40 H44z" fill="' + c + '"/><rect x="50" y="86" width="10" height="24" rx="4" fill="#5d4630"/><rect x="70" y="86" width="10" height="24" rx="4" fill="#5d4630"/><path d="M84 52 q34-30 52-8 q-26 2-34 16 q-10-2-18-8z" fill="#8a5a2b"/><circle cx="126" cy="40" r="9" fill="#a9743f"/><path d="M134 38 l12 4-11 6z" fill="#ffd166"/><circle cx="128" cy="38" r="2.4" fill="#3d2a12"/>',
       monk: '<circle cx="74" cy="28" r="13" fill="#ffd9a0"/><path d="M60 24 a14 14 0 0 1 28 0z" fill="#e8e2d0"/><path d="M58 42 h32 l12 66 H46z" fill="' + c + '"/><path d="M58 42 l32 30M90 42 L58 72" stroke="#b98a2e" stroke-width="6"/><path d="M30 60 q-14 22 2 40M118 60 q14 22-2 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 9"/>',
-      elephant: '<ellipse cx="72" cy="64" rx="50" ry="34" fill="' + c + '"/><circle cx="118" cy="54" r="24" fill="' + c + '"/><path d="M132 62 q16 22 4 44" fill="none" stroke="' + c + '" stroke-width="13" stroke-linecap="round"/><path d="M124 74 q14 10 8 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><ellipse cx="104" cy="52" rx="13" ry="18" fill="' + d + '"/><rect x="36" y="88" width="13" height="26" rx="5" fill="' + c + '"/><rect x="92" y="88" width="13" height="26" rx="5" fill="' + c + '"/><path d="M52 34 h44 l-6-16 H58z" fill="#ff6b5e"/><circle cx="122" cy="48" r="3.4" fill="#141a3d"/>',
-      warden: '<path d="M44 118 L58 44 h44 l14 74z" fill="#2a2350"/><path d="M58 44 h44 l6 74H52z" fill="' + c + '"/><circle cx="80" cy="30" r="15" fill="#e8ddff"/><path d="M62 22 l6-18 8 12 6-18 6 18 8-12 6 18z" fill="#ffd166"/><circle cx="74" cy="30" r="2.8" fill="#141a3d"/><circle cx="87" cy="30" r="2.8" fill="#141a3d"/><path d="M118 118 V30" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><circle cx="118" cy="24" r="10" fill="#ffb454"/><path d="M40 118 V52" stroke="#5b4a8c" stroke-width="5"/><path d="M40 52 l26 8-26 10z" fill="#ff6b5e"/>'
+      elephant: '<ellipse cx="72" cy="64" rx="50" ry="34" fill="' + c + '"/><circle cx="118" cy="54" r="24" fill="' + c + '"/><path d="M132 62 q16 22 4 44" fill="none" stroke="' + c + '" stroke-width="13" stroke-linecap="round"/><path d="M124 74 q14 10 8 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><ellipse cx="104" cy="52" rx="13" ry="18" fill="' + d + '"/><rect x="36" y="88" width="13" height="26" rx="5" fill="' + c + '"/><rect x="92" y="88" width="13" height="26" rx="5" fill="' + c + '"/><path d="M52 34 h44 l-6-16 H58z" fill="#ff6b5e"/><circle cx="122" cy="48" r="3.4" fill="#3d2a12"/>',
+      warden: '<path d="M44 118 L58 44 h44 l14 74z" fill="#4a2418"/><path d="M58 44 h44 l6 74H52z" fill="' + c + '"/><circle cx="80" cy="30" r="15" fill="#f3e2c0"/><path d="M62 22 l6-18 8 12 6-18 6 18 8-12 6 18z" fill="#ffd166"/><circle cx="74" cy="30" r="2.8" fill="#3d2a12"/><circle cx="87" cy="30" r="2.8" fill="#3d2a12"/><path d="M118 118 V30" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><circle cx="118" cy="24" r="10" fill="#ffb454"/><path d="M40 118 V52" stroke="#7a4e26" stroke-width="5"/><path d="M40 52 l26 8-26 10z" fill="#ff6b5e"/>'
     };
     return '<svg viewBox="0 0 150 118" aria-hidden="true">' + (body[kind] || body.jackal) + '</svg>';
   }
   var KHAN_FIG = '<svg viewBox="0 0 220 150" aria-hidden="true">' +
     '<ellipse cx="104" cy="102" rx="58" ry="27" fill="#f2f2f7"/>' +
     '<path d="M146 90 q34-22 40 2 q-18 16-42 10z" fill="#f2f2f7"/>' +
-    '<path d="M52 94 q-30 8-24 42 q20-18 34-14z" fill="#4da3ff"/>' +
+    '<path d="M52 94 q-30 8-24 42 q20-18 34-14z" fill="#b5341f"/>' +
     '<rect x="62" y="118" width="11" height="28" rx="5" fill="#f2f2f7"/><rect x="128" y="118" width="11" height="28" rx="5" fill="#f2f2f7"/>' +
     '<path d="M92 88 l12-40 18 14-10 30z" fill="#ff6b5e"/>' +
     '<circle cx="116" cy="40" r="13" fill="#ffd9a0"/>' +
@@ -414,14 +414,17 @@
   }
   function render() {
     if (!S) return;
-    $('stat-stage').textContent = S.stage + ' / 10 · ' + STAGES[S.stage - 1].name;
+    $('hud-mode-name').textContent = MODES[S.mode].label + ' ride';
+    $('hud-mode-sub').textContent = STAGES[S.stage - 1].name;
+    $('stat-stage').textContent = S.stage + '/10';
     $('stat-score').textContent = S.score;
-    $('stat-hp').textContent = Math.max(0, S.hp) + ' / ' + S.maxHp;
+    $('stat-hp').textContent = Math.max(0, S.hp) + '/' + S.maxHp;
     $('hp-fill').style.width = Math.max(0, S.hp / S.maxHp * 100) + '%';
     var pips = '';
     for (var i = 0; i < maxStamina(); i++) pips += i < S.stamina ? '⚡' : '·';
-    $('stat-stam').textContent = pips + ' ' + S.stamina;
-    $('stat-deck').textContent = S.drawPile.length + ' · discard ' + S.discard.length;
+    $('stat-stam').textContent = pips;
+    $('stat-stam').title = S.stamina + ' stamina';
+    $('stat-deck').textContent = S.drawPile.length + ' · out ' + S.discard.length;
     $('khan-status').innerHTML = chips([
       S.block ? ['block', '🛡 ' + S.block + ' block'] : null,
       S.fury ? ['fury', '▲ ' + S.fury + ' fury'] : null,
@@ -465,8 +468,12 @@
         '<span class="card-key">key ' + (idx + 1) + '</span></button>';
     }).join('') || '<p class="card-text">No cards in hand — end the turn to draw.</p>';
     Array.prototype.forEach.call($('hand').querySelectorAll('.card'), function (el) {
-      el.addEventListener('click', function () { pickCard(parseInt(el.getAttribute('data-card'), 10)); });
+      el.addEventListener('click', function () {
+        if (suppressCardClick) return;
+        pickCard(parseInt(el.getAttribute('data-card'), 10));
+      });
     });
+    wireCardDrag();
     $('btn-end').disabled = busy || S.over;
   }
   function pickCard(idx) {
@@ -482,6 +489,66 @@
       playCard(idx, -1);
     }
   }
+
+  /* drag a card straight onto an enemy (attack/all) or drag it up
+     (guard/skill); a plain tap still selects/plays as before */
+  var cardDrag = null, suppressCardClick = false;
+  function wireCardDrag() {
+    Array.prototype.forEach.call($('hand').querySelectorAll('.card'), function (el) {
+      el.addEventListener('pointerdown', function (e) {
+        if (el.disabled || busy || paused || !S || S.over) return;
+        cardDrag = { idx: parseInt(el.getAttribute('data-card'), 10), x0: e.clientX, y0: e.clientY,
+                     ghost: null, id: e.pointerId, el: el };
+      });
+    });
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (!cardDrag || e.pointerId !== cardDrag.id) return;
+    var dx = e.clientX - cardDrag.x0, dy = e.clientY - cardDrag.y0;
+    if (!cardDrag.ghost && Math.hypot(dx, dy) > 14) {
+      var r = cardDrag.el.getBoundingClientRect();
+      var g = cardDrag.el.cloneNode(true);
+      g.className = 'card drag-ghost'; g.removeAttribute('data-card');
+      g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+      document.body.appendChild(g);
+      cardDrag.ghost = g; cardDrag.w = r.width; cardDrag.h = r.height;
+      cardDrag.el.classList.add('drag-src');
+    }
+    if (cardDrag.ghost) {
+      cardDrag.ghost.style.left = (e.clientX - cardDrag.w / 2) + 'px';
+      cardDrag.ghost.style.top = (e.clientY - cardDrag.h / 2) + 'px';
+      var under = document.elementFromPoint(e.clientX, e.clientY);
+      var foe = under && under.closest ? under.closest('.enemy') : null;
+      Array.prototype.forEach.call(document.querySelectorAll('.enemy.drop-hot'), function (x) {
+        if (x !== foe) x.classList.remove('drop-hot');
+      });
+      if (foe) foe.classList.add('drop-hot');
+      cardDrag.foe = foe ? parseInt(foe.getAttribute('data-foe'), 10) : -1;
+      e.preventDefault();
+    }
+  });
+  function endCardDrag(e) {
+    if (!cardDrag || (e && e.pointerId !== cardDrag.id)) return;
+    var d = cardDrag; cardDrag = null;
+    if (d.ghost) {
+      d.ghost.remove();
+      d.el.classList.remove('drag-src');
+      Array.prototype.forEach.call(document.querySelectorAll('.enemy.drop-hot'), function (x) { x.classList.remove('drop-hot'); });
+      suppressCardClick = true;
+      setTimeout(function () { suppressCardClick = false; }, 60);
+      var card = S && CARDS[S.hand[d.idx]];
+      if (card && !busy && !paused && !S.over) {
+        if (card.kind === 'attack') {
+          if (d.foe >= 0 && S.foes[d.foe] && S.foes[d.foe].hp > 0) playCard(d.idx, d.foe);
+          else log(card.name + ' put back — drag it onto an enemy to strike.');
+        } else if (e.clientY < d.y0 - 50) playCard(d.idx, -1);
+        else log(card.name + ' put back — drag it up to play it.');
+      }
+    }
+  }
+  document.addEventListener('pointerup', endCardDrag);
+  document.addEventListener('pointercancel', endCardDrag);
+
   function log(msg) { $('log').textContent = msg; }
   var bannerTimer = null;
   function banner(msg) {
@@ -537,7 +604,7 @@
       $('ov-title').textContent = 'The ride ends';
       $('ov-name').textContent = 'Fallen at stage ' + S.stage;
       $('ov-text').textContent = 'The Khan falls at ' + STAGES[S.stage - 1].name + '. Score ' + S.score +
-        ' (' + MODES[S.mode].label + '). Watch the intent chips, guard before big attacks, and draft block and draw early.';
+        ' (' + MODES[S.mode].label + '). Watch the intent signs, guard before big attacks, and draft block and draw early.';
       $('ov-main').textContent = 'Ride again';
     }
     ov.classList.remove('hidden');
@@ -583,10 +650,8 @@
 
   /* ---------- start screen ---------- */
   function refreshStart() {
-    Array.prototype.forEach.call(document.querySelectorAll('.pp-seg [data-mode]'), function (b) {
-      var on = b.getAttribute('data-mode') === mode;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mode-card]'), function (c) {
+      c.classList.toggle('chosen', c.getAttribute('data-mode-card') === mode);
     });
     var run = savedRun();
     var cont = $('btn-continue');
@@ -624,14 +689,9 @@
 
   /* ---------- wiring ---------- */
   $('khan-fig').innerHTML = KHAN_FIG;
-  Array.prototype.forEach.call(document.querySelectorAll('.pp-seg [data-mode]'), function (b) {
-    b.addEventListener('click', function () {
-      mode = b.getAttribute('data-mode');
-      try { localStorage.setItem(LS + 'mode', mode); } catch (e) {}
-      refreshStart();
-    });
+  Array.prototype.forEach.call(document.querySelectorAll('.btn-mode-play'), function (b) {
+    b.addEventListener('click', function () { begin(b.getAttribute('data-mode'), null); });
   });
-  $('btn-play').addEventListener('click', function () { begin(mode, null); });
   $('btn-continue').addEventListener('click', function () {
     var run = savedRun(); if (run) begin(run.mode, run);
   });
@@ -652,8 +712,9 @@
   });
   $('ov-menu').addEventListener('click', toStart);
   document.addEventListener('keydown', function (e) {
-    if ($('play').classList.contains('hidden')) return;
     var k = e.key.toLowerCase();
+    if (k === 'escape' && fsElement()) return; // Esc leaves fullscreen, no pause
+    if ($('play').classList.contains('hidden')) return;
     if (k === 'escape') {
       if (overlayKind === 'pause') hideOverlay();
       else if (!overlayKind && selected >= 0) { selected = -1; render(); }
@@ -665,6 +726,33 @@
     if (k === 'e' || k === 'enter' && document.activeElement === document.body) { endTurn(); return; }
     var n = parseInt(k, 10);
     if (n >= 1 && n <= 9 && S && n <= S.hand.length) pickCard(n - 1);
+  });
+
+  /* fullscreen: red button inside the game, also in the menu.
+     iPhone Safari has no element fullscreen: the button stays hidden.
+     If the request is refused (iframe without allowfullscreen) it hides. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function (e) {
+    e.currentTarget.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
   });
   refreshStart();
 
