@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Khan: Westward Conquest",
-  "description": "Lead the Khan west in this free deck-building card battler in your browser: play cards, read enemy intents and topple the Dusk Warden.",
+  "seoTitle": "Khan: Westward Conquest – Free Deck-Building Game",
+  "description": "Khan: Westward Conquest is a free browser deck-building card battler: play cards, read enemy moves and topple the Dusk Warden.",
   "about": "Khan: Westward Conquest is a compact deck-building card battler. As the Khan on horseback you ride through ten stages — vipers, jackals, cliff archers, thorn boars, iron lancers, shieldbearers, falconers, a whirl monk and a war elephant — fighting turn-based battles with a hand of cards drawn from your own deck.\n\nEvery card costs stamina, so each turn is a small puzzle: strike now, raise your block, or stack Fury, Weaken and Bleed for a bigger blow. Enemies show their next move above their heads, letting you plan around a heavy hit. After each stage you draft a new card or a lasting relic such as extra stamina, an extra draw or a war drum, so every run builds a different army. Three modes — Gentle, Classic and Warlord — push the challenge from forgiving to fierce, and a saved run lets you continue where you left off.",
-  "howToPlay": "Tap a card, then tap a highlighted enemy for attacks — or drag the card straight onto the enemy. Guard and skill cards play at once (or drag them up). Each card costs stamina, which refills every turn, so press End turn when you have spent it and the enemies will act on the intents shown above them. After each stage, draft a new card or relic (or rest to heal). Clear all ten stages and defeat the Dusk Warden to win; if your health reaches zero the conquest ends. The red button top-right is fullscreen.",
+  "howToPlay": "Khan: Westward Conquest is a deck-building card battler where your goal is to clear ten stages and defeat the Dusk Warden. Tap an attack card, then a highlighted enemy, or drag the card onto it. Guard and skill cards play at once or when dragged up. Each card costs stamina, which refills every turn. Press End turn when it is spent, and enemies act on the intents shown above their heads.\n\nAfter each stage, draft a new card or relic, or rest to heal. Fury, Weaken and Bleed help you set up bigger blows. You win by clearing all ten stages; if your health reaches zero, the conquest ends. Choose Gentle, Classic or Warlord difficulty, and use the saved run to continue later.",
   "controls": [
     {
       "input": "Click / Tap card",
@@ -46,6 +47,14 @@
     "Bleed ticks before the enemy acts — it can finish a foe before its big hit."
   ],
   "faq": [
+    {
+      "question": "How do you play Khan: Westward Conquest?",
+      "answer": "Fight turn-based battles with cards from your deck. Check what each enemy plans to do, spend stamina on attacks or blocks, and improve your deck after every stage you clear."
+    },
+    {
+      "question": "How many stages are in Khan: Westward Conquest?",
+      "answer": "There are ten stages, with foes such as vipers, jackals, cliff archers, iron lancers and a war elephant. You can play them on Gentle, Classic or Warlord."
+    },
     {
       "question": "Is Khan: Westward Conquest free to play?",
       "answer": "Yes, it is completely free and runs in your browser with no download or account."
